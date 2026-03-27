@@ -1,0 +1,153 @@
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { padding: 1rem 0; font-size: 13px; color: var(--color-text-primary); }
+h2 { font-size: 15px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary); }
+.subtitle { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+col.c0 { width: 155px; }
+col.c1, col.c2, col.c3, col.c4, col.c5 { width: calc((100% - 155px) / 5); }
+th { font-weight: 500; font-size: 12px; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--color-border-tertiary); color: var(--color-text-secondary); vertical-align: bottom; }
+th.prod { font-size: 11px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+td { padding: 8px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; font-size: 12px; line-height: 1.45; }
+td.label { font-weight: 500; color: var(--color-text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+tr.group-header td { background: var(--color-background-secondary); font-weight: 500; font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 10px 4px; border-bottom: none; }
+.good { color: #0f6e56; }
+.warn { color: #854f0b; }
+.bad  { color: #993c1d; }
+.neutral { color: var(--color-text-secondary); }
+.pill { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 10px; line-height: 1.6; white-space: nowrap; }
+.pill-bad  { background: #faece7; color: #993c1d; }
+.pill-good { background: #e1f5ee; color: #0f6e56; }
+.pill-warn { background: #faeeda; color: #854f0b; }
+.pill-neu  { background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+.rec-row td { border-top: 1.5px solid var(--color-border-primary); padding-top: 10px; }
+.score { font-size: 18px; font-weight: 500; line-height: 1; }
+.score.s5 { color: #0f6e56; }
+.score.s4 { color: #3b6d11; }
+.score.s3 { color: #854f0b; }
+.score.s2 { color: #993c1d; }
+.score.s1 { color: #a32d2d; }
+.footnote { font-size: 11px; color: var(--color-text-secondary); margin-top: 12px; padding-top: 8px; border-top: 0.5px solid var(--color-border-tertiary); line-height: 1.5; }
+.winner-col { background: color-mix(in srgb, var(--color-background-info) 18%, transparent); }
+</style>
+<div class="wrap">
+<h2>Pathway switcher comparison: QPI + fluorescence, single port</h2>
+<p class="subtitle">Criteria: no photon loss on active path · minimal mechanical movement · automatable · single camera port</p>
+<table>
+  <colgroup>
+    <col class="c0">
+    <col class="c1">
+    <col class="c2 winner-col">
+    <col class="c3">
+    <col class="c4">
+    <col class="c5">
+  </colgroup>
+  <thead>
+    <tr>
+      <th></th>
+      <th class="prod">OptoSpin<br>(filter wheel)</th>
+      <th class="prod">OptoSplit II<br>ByPass ★</th>
+      <th class="prod">Live-SR<br>(Gataca/Cairn)</th>
+      <th class="prod">Andor TuCam</th>
+      <th class="prod">TwinCam</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="group-header"><td colspan="6">Core concept</td></tr>
+    <tr>
+      <td class="label">What it does</td>
+      <td>Motorised filter wheel — changes filters in one fixed optical path</td>
+      <td class="winner-col">Single-camera image splitter with <strong>lever bypass</strong> to switch from split → full-field single path</td>
+      <td>SR module for spinning-disk confocal; adds motorised bypass mode</td>
+      <td>Two-camera adapter; can switch between two camera models</td>
+      <td>Two-camera simultaneous beam splitter — no switching</td>
+    </tr>
+    <tr>
+      <td class="label">Switching mechanism</td>
+      <td>Rotating wheel → filter position</td>
+      <td class="winner-col">Single lever (manual) or motorised upgrade → 4F relay bypassed or active</td>
+      <td>Motorised bypass of SIM grating/optic block</td>
+      <td>Dovetail cassette swap (manual)</td>
+      <td>No switching — always splits</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Your three criteria</td></tr>
+
+    <tr>
+      <td class="label">No photon loss (active path)</td>
+      <td><span class="pill pill-warn">Partial</span><br>AR-coated filters still absorb/reflect 1–5%</td>
+      <td class="winner-col"><span class="pill pill-good">Good (bypass mode)</span><br>In bypass: light goes straight through, no dichroic splitting. In split mode: 50/50 loss.</td>
+      <td><span class="pill pill-warn">Partial</span><br>SIM grating diffracts; bypass mode restores near-100%</td>
+      <td><span class="pill pill-good">&gt;96% transmission</span><br>Achromatic lenses, AR coated 425–700 nm. But splits if used as splitter.</td>
+      <td><span class="pill pill-warn">Split only</span><br>Always divides photons — no bypass, no 100% efficiency mode</td>
+    </tr>
+
+    <tr>
+      <td class="label">Minimal movement (OPD sensitivity)</td>
+      <td><span class="pill pill-bad">Problematic</span><br>Filter glass physically enters the beam — tilted glass introduces OPD shift. Vibration from motor.</td>
+      <td class="winner-col"><span class="pill pill-good">Best option</span><br>Lever moves a mirror outside the image-plane path; in bypass the beam is untouched. Cairn reports enhanced long-term stability &amp; reproducibility.</td>
+      <td><span class="pill pill-warn">Moderate</span><br>Motorised mechanism but optic block enters/exits beam — residual OPD risk during transition.</td>
+      <td><span class="pill pill-warn">Moderate</span><br>Cassette swap is manual and slow — not suitable for rapid sequential QPI/fluoro on same sample.</td>
+      <td><span class="pill pill-bad">Not applicable</span><br>Simultaneous split — beam always divided, but no mechanism motion. OPD is stable but you always lose photons.</td>
+    </tr>
+
+    <tr>
+      <td class="label">Automatable</td>
+      <td><span class="pill pill-good">Yes — best in class</span><br>Native USB, MicroManager, MetaMorph, NIS Elements drivers. Designed for automation.</td>
+      <td class="winner-col"><span class="pill pill-warn">Lever is manual</span><br>Standard version is manual lever only. Motorised upgrade possible (contact Cairn). MicroManager drivers for split mode exist.</td>
+      <td><span class="pill pill-good">Yes</span><br>Motorised bypass is a listed feature; designed for automated multi-user microscopes. Software-controlled.</td>
+      <td><span class="pill pill-bad">No</span><br>Dovetail cassette swap is purely manual — not designed for automated sequential switching.</td>
+      <td><span class="pill pill-bad">N/A</span><br>No switching mechanism to automate.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">QPI-specific suitability</td></tr>
+    <tr>
+      <td class="label">QPI pathway compatibility</td>
+      <td><span class="pill pill-bad">Poor</span><br>Filter glass in beam = guaranteed OPD artefact. Not suitable for transmission QPI (DHM, TIE, SPC).</td>
+      <td class="winner-col"><span class="pill pill-good">Good</span><br>Bypass = clear optical path; QPI optics (grating, SLM, phase plate) can be placed in the bypass arm at the Fourier plane.</td>
+      <td><span class="pill pill-warn">Specific use</span><br>Designed for SR confocal — QPI integration would require custom modification.</td>
+      <td><span class="pill pill-warn">Possible</span><br>Bypass mode listed; QPI camera could go to one port, but switching is slow and manual.</td>
+      <td><span class="pill pill-bad">Not suitable</span><br>Always-on beam split is fundamentally incompatible with most QPI methods requiring coherent full-field illumination.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Practical factors</td></tr>
+    <tr>
+      <td class="label">Price (approx.)</td>
+      <td>£2,500–4,000<br>(filter wheel + controller)</td>
+      <td class="winner-col">£5,000–8,000<br>(quote required; BP variant slightly above standard OptoSplit II)</td>
+      <td>£15,000–25,000+<br>(full SR module; quote only)</td>
+      <td>~£6,000–9,000<br>(two-camera adapter)</td>
+      <td>~£6,000–9,000<br>(two-camera adapter)</td>
+    </tr>
+    <tr>
+      <td class="label">Complexity / setup</td>
+      <td>Low — plug in, install driver</td>
+      <td class="winner-col">Low–medium — C-mount coupling, align dichroic for fluoro arm; bypass arm needs QPI optic at focal plane</td>
+      <td>High — full SR system integration; requires spinning-disk confocal</td>
+      <td>Medium — two cameras, alignment cassettes</td>
+      <td>Medium — two cameras, registration software</td>
+    </tr>
+    <tr>
+      <td class="label">Sensor size support</td>
+      <td>N/A (filter only)</td>
+      <td class="winner-col">Up to 31.9 mm diagonal (sCMOS-compatible)</td>
+      <td>Depends on paired CSU/camera</td>
+      <td>22 mm aperture (sCMOS-compatible)</td>
+      <td>Up to 31.9 mm diagonal</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Overall fit score (your use case)</td></tr>
+    <tr class="rec-row">
+      <td class="label">Score / 5</td>
+      <td><span class="score s2">2/5</span><br><span class="neutral">Good for filter switching; bad for QPI OPD sensitivity</span></td>
+      <td class="winner-col"><span class="score s5">4.5/5 ★</span><br><span class="good">Best match — bypass preserves photons and minimises OPD; motorised upgrade resolves automation gap</span></td>
+      <td><span class="score s3">3/5</span><br><span class="neutral">Automatable &amp; motorised bypass, but overkill / wrong context for non-SR QPI work</span></td>
+      <td><span class="score s2">2.5/5</span><br><span class="neutral">High transmission but slow manual switching; not practical for sequential QPI/fluoro</span></td>
+      <td><span class="score s1">1/5</span><br><span class="bad">Always splits — wrong paradigm for QPI; photon budget and OPD both compromised</span></td>
+    </tr>
+  </tbody>
+</table>
+<p class="footnote">★ <strong>Key caveat:</strong> The standard OptoSplit II ByPass uses a <em>manual lever</em> to switch. For full automation, contact Cairn Research about a motorised actuator upgrade — their custom design team explicitly supports this. The Live-SR module (Gataca/Cairn) has <em>motorised bypass as a built-in listed feature</em> but is a far more complex and expensive system designed specifically for SR spinning-disk confocal, not a general QPI/fluorescence switcher. Prices are estimates — all Cairn products are quote-only. The OptoSpin listed here is the filter wheel (not to be confused with the pathway switcher concept).</p>
+</div>
